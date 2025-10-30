@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B7 ( Ecology ) Interactive End of Unit Assessment</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7fafc; /* Light gray background */
+        }
+        .grade-boundary-card {
+            /* This style is kept but the element is removed from HTML */
+            background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%);
+            color: white;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .question-card {
+            background-color: #ffffff;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        .loading-spinner {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 4px solid #fff;
+            width: 1.5rem;
+            height: 1.5rem;
+            -webkit-animation: spin 1s linear infinite;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8 min-h-screen">
+
+    <div class="max-w-4xl mx-auto">
+        <h1 class="text-3xl md:text-4xl font-bold text-gray-800 mb-2">B7 ( Ecology ) Interactive End of Unit Assessment</h1>
+        <div class="flex flex-col md:flex-row justify-between items-center mb-6 p-4 bg-yellow-50 rounded-lg shadow-inner">
+            <p class="text-lg text-gray-700 font-semibold">Total Marks: 24</p>
+            <div id="timer-display" class="text-2xl font-mono text-red-600 font-extrabold flex items-center mt-2 md:mt-0">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                30:00
+            </div>
+        </div>
+
+        <form id="assessment-form">
+            <!-- Question 1: Natural Selection -->
+            <div class="question-card p-6 mb-8 border border-blue-200">
+                <h2 class="text-xl font-semibold text-gray-700 mb-3">1. Natural Selection and Competition (6 marks)</h2>
+                <p class="text-sm text-gray-600 mb-4 leading-relaxed">
+                    Red squirrels are native to the UK, but since grey squirrels were introduced from North America, the population of red squirrels has declined sharply. Grey squirrels are larger, can digest acorns that red squirrels cannot, and carry a disease that is harmless to them but deadly to red squirrels.
+                    <br><br>
+                    Use your knowledge of evolution and natural selection to explain how the introduction of grey squirrels has affected the red squirrel population in the UK.
+                    <br>
+                    <span class="font-medium">In your answer, discuss:</span>
+                    <ul class="list-disc list-inside ml-4 text-sm">
+                        <li>How competition and adaptation influence survival.</li>
+                        <li>How changes in the environment can lead to natural selection.</li>
+                        <li>What might happen to the red squirrel population over time if conditions remain the same.</li>
+                    </ul>
+                </p>
+                <textarea id="q1-answer" rows="8" class="w-full p-3 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 text-sm" placeholder="Write your answer here..."></textarea>
+            </div>
+
+            <!-- Question 2: Deforestation -->
+            <div class="question-card p-6 mb-8 border border-green-200">
+                <h2 class="text-xl font-semibold text-gray-700 mb-3">2. Deforestation (6 marks)</h2>
+                <p class="text-sm text-gray-600 mb-4 leading-relaxed">
+                    Evaluate the impact of deforestation on biodiversity and the environment.
+                    <br>
+                    <span class="font-medium">In your answer, consider both the economic benefits and the ecological consequences, and suggest how deforestation could be managed more sustainably.</span>
+                </p>
+                <textarea id="q2-answer" rows="8" class="w-full p-3 border border-gray-300 rounded-md focus:ring-green-500 focus:border-green-500 text-sm" placeholder="Write your answer here..."></textarea>
+            </div>
+
+            <!-- Question 3: Population Estimation (Sampling) -->
+            <div class="question-card p-6 mb-8 border border-yellow-200">
+                <h2 class="text-xl font-semibold text-gray-700 mb-3">3. Estimating Daisy Population (6 marks)</h2>
+                <p class="text-sm text-gray-600 mb-4 leading-relaxed">
+                    A local council is planning to build a new car park on an area of grassland. Before construction begins, scientists are asked to estimate the population of daisies growing in the field to assess the environmental impact of the project.
+                    <br><br>
+                    Describe how you would plan an investigation to estimate the population of daisies in the grassland accurately and safely.
+                    <br>
+                    <span class="font-medium">In your answer, include:</span>
+                    <ul class="list-disc list-inside ml-4 text-sm">
+                        <li>The apparatus and method you would use.</li>
+                        <li>How you would ensure your results are valid and reliable.</li>
+                        <li>How you would calculate the estimated population of daisies in the area.</li>
+                    </ul>
+                </p>
+                <textarea id="q3-answer" rows="8" class="w-full p-3 border border-gray-300 rounded-md focus:ring-yellow-500 focus:border-yellow-500 text-sm" placeholder="Write your answer here..."></textarea>
+            </div>
+
+            <!-- Question 4: Bioaccumulation -->
+            <div class="question-card p-6 mb-8 border border-red-200">
+                <h2 class="text-xl font-semibold text-gray-700 mb-3">4. Bioaccumulation and Food Chains (6 marks)</h2>
+                <p class="text-sm text-gray-600 mb-4 leading-relaxed">
+                    In a coastal ecosystem, small fish feed on plankton that live in polluted water containing tiny amounts of mercury. Larger fish eat the smaller fish, and seabirds feed on the larger fish. Over time, scientists discovered that the seabirds showed signs of mercury poisoning, even though the water contained only very low levels of the toxin.
+                    <br><br>
+                    Use your knowledge of food chains, bioaccumulation, and energy transfer to explain why the seabirds are most affected by mercury pollution.
+                    <br>
+                    <span class="font-medium">In your answer, discuss:</span>
+                    <ul class="list-disc list-inside ml-4 text-sm">
+                        <li>How toxins move through a food chain.</li>
+                        <li>Why the concentration of toxins increases at higher trophic levels.</li>
+                        <li>How energy transfer between trophic levels affects the number of organisms in each level.</li>
+                    </ul>
+                </p>
+                <textarea id="q4-answer" rows="8" class="w-full p-3 border border-gray-300 rounded-md focus:ring-red-500 focus:border-red-500 text-sm" placeholder="Write your answer here..."></textarea>
+            </div>
+
+            <div class="text-center mt-8">
+                <button type="button" onclick="submitAssessment()" class="w-full md:w-1/2 px-8 py-4 bg-gray-800 text-white text-xl font-bold rounded-lg hover:bg-gray-700 transition duration-150 ease-in-out shadow-lg flex items-center justify-center mx-auto" id="final-score-btn">
+                    Calculate Final Assessment Grade
+                </button>
+            </div>
+        </form>
+
+        <!-- Final Results Summary -->
+        <div id="final-summary" class="mt-12 p-6 md:p-8 border-t-4 border-gray-500 bg-gray-100 rounded-lg shadow-2xl hidden">
+            <!-- Content will be injected by JavaScript -->
+        </div>
+
+        <!-- Hidden Global Store for Scores -->
+        <script>
+            let scores = { q1: null, q2: null, q3: null, q4: null };
+            let allFeedback = {};
+            let timerInterval;
+        </script>
+
+    </div>
+
+    <script>
+        // Global variables for API key and URL
+        const apiKey = "AIzaSyDqTGgXgFKPXkkl4E2K6sy7_EguwUNMekU";
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+
+        // --- TIMER LOGIC ---
+        function startTimer(duration, display) {
+            let timer = duration, minutes, seconds;
+            timerInterval = setInterval(function () {
+                minutes = parseInt(timer / 60, 10);
+                seconds = parseInt(timer % 60, 10);
+
+                minutes = minutes < 10 ? "0" + minutes : minutes;
+                seconds = seconds < 10 ? "0" + seconds : seconds;
+
+                display.textContent = minutes + ":" + seconds;
+
+                if (--timer < 0) {
+                    clearInterval(timerInterval);
+                    display.textContent = "00:00";
+                    alertMessage("Time's Up!", "The assessment time has ended. You can still submit your answers for grading, but remember to manage your time better in an exam setting.", 'red');
+                    document.getElementById('final-score-btn').disabled = false;
+                }
+            }, 1000);
+        }
+
+        // --- CUSTOM ALERT/MESSAGE BOX (Replacing window.alert) ---
+        function alertMessage(title, message, color) {
+            let alertBox = document.getElementById('custom-alert');
+
+            if (!alertBox) {
+                alertBox = document.createElement('div');
+                alertBox.id = 'custom-alert';
+                alertBox.className = 'fixed top-0 left-0 w-full h-full bg-black bg-opacity-50 z-50 flex items-center justify-center';
+                alertBox.innerHTML = `
+                    <div class="bg-white p-6 rounded-lg shadow-xl max-w-sm w-full transform transition-all duration-300 scale-100">
+                        <h3 id="alert-title" class="text-xl font-bold mb-3"></h3>
+                        <p id="alert-message" class="text-gray-700 mb-4"></p>
+                        <button onclick="closeAlert()" class="w-full px-4 py-2 text-white font-semibold rounded-lg transition duration-150"></button>
+                    </div>
+                `;
+                document.body.appendChild(alertBox);
+            }
+
+            document.getElementById('alert-title').textContent = title;
+            document.getElementById('alert-message').textContent = message;
+
+            const closeBtn = alertBox.querySelector('button');
+            closeBtn.className = `w-full px-4 py-2 text-white font-semibold rounded-lg transition duration-150 bg-${color}-600 hover:bg-${color}-700`;
+            alertBox.style.display = 'flex';
+        }
+
+        function closeAlert() {
+            document.getElementById('custom-alert').style.display = 'none';
+        }
+
+        window.onload = function () {
+            // 30 minutes = 1800 seconds
+            const thirtyMinutes = 60 * 30;
+            const display = document.getElementById('timer-display');
+            startTimer(thirtyMinutes, display);
+        };
+
+        // --- GRADING LOGIC (API CALL) ---
+
+        function getGrade(percentage) {
+            if (percentage > 75) return '9';
+            if (percentage >= 70) return '8';
+            if (percentage >= 60) return '7';
+            if (percentage >= 50) return '6';
+            if (percentage >= 45) return '5';
+            if (percentage >= 40) return '4';
+            if (percentage >= 30) return '3';
+            if (percentage >= 20) return '2';
+            if (percentage >= 10) return '1';
+            return 'U';
+        }
+
+        /**
+         * Core function to get mark and feedback from the AI for a single question.
+         * Handles the API call and exponential backoff internally.
+         * @returns {Object|null} {mark, feedback} or null on final failure.
+         */
+        async function getGradeFromAI(qNum, userResponse, questionPrompt, retryCount = 0) {
+            const maxMarks = 6;
+            const systemInstruction = `You are an expert GCSE Biology examiner providing highly specific, tailored feedback and marks for a student assessment. The student's answer must be marked out of ${maxMarks}. Your feedback must be encouraging, specific to the student's answer, and strictly adhere to GCSE curriculum standards. The mark allocation should reflect the depth, accuracy, and coverage of the prompt's requirements. Your response MUST be a single JSON object that strictly adheres to the provided schema. Do not include any text or conversation outside the JSON block.`;
+
+            const userQuery = `Grade the following student answer for Question ${qNum} (Max Marks: ${maxMarks}). The original question prompt was: "${questionPrompt}". The student's answer is: "${userResponse}"`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: { parts: [{ text: systemInstruction }] },
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                        type: "OBJECT",
+                        properties: {
+                            "mark": { "type": "INTEGER", "description": "The mark awarded out of 6." },
+                            "feedback": { "type": "STRING", "description": "Specific, tailored feedback aligned with GCSE standards." }
+                        },
+                        required: ["mark", "feedback"]
+                    }
+                }
+            };
+
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const result = await response.json();
+                const jsonText = result.candidates?.[0]?.content?.parts?.[0]?.text;
+
+                if (!jsonText) {
+                    throw new Error("API response was missing expected JSON content.");
+                }
+
+                const parsedJson = JSON.parse(jsonText);
+                const mark = Math.max(0, Math.min(maxMarks, parseInt(parsedJson.mark) || 0)); // Ensure mark is 0-6
+                const feedback = parsedJson.feedback || "Could not retrieve detailed feedback.";
+
+                return { mark: mark, feedback: feedback };
+
+            } catch (error) {
+                console.error(`Error grading Question ${qNum}:`, error);
+
+                if (retryCount < 3) {
+                    const delay = Math.pow(2, retryCount) * 1000; // 1s, 2s, 4s
+                    // console.log(`Retrying Q${qNum} in ${delay / 1000}s...`); // Suppressed per instructions
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    return getGradeFromAI(qNum, userResponse, questionPrompt, retryCount + 1); // Recursive retry
+                } else {
+                    return null; // Return null on final failure
+                }
+            }
+        }
+
+
+        /**
+         * Generates overall summary feedback from the AI based on all individual results.
+         */
+        async function getOverallFeedback(totalScore, totalMaxMarks, finalGrade, percentage, feedbackData) {
+            const feedbackSummary = Object.keys(feedbackData).map(key => {
+                const data = feedbackData[key];
+                return `Question ${key.slice(1)} (Mark: ${data.mark}/${totalMaxMarks/4}): ${data.feedback}`;
+            }).join('\n---\n');
+
+            const systemInstruction = `You are an expert GCSE Biology tutor. Review the student's overall performance. Provide a supportive, encouraging, and detailed summary. Highlight one specific strength and one specific area for improvement based on the individual feedback provided. Do not use JSON.`;
+
+            const userQuery = `The student achieved a Grade ${finalGrade} (${percentage}% or ${totalScore}/${totalMaxMarks}). Here is the feedback for each question: ${feedbackSummary}`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: { parts: [{ text: systemInstruction }] },
+            };
+
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+                return result.candidates?.[0]?.content?.parts?.[0]?.text || "Failed to generate overall summary feedback.";
+            } catch (e) {
+                console.error("Failed to fetch overall feedback:", e);
+                return "Failed to generate overall summary feedback due to an API error.";
+            }
+        }
+        
+        /**
+         * Displays the final calculated score and generated feedback.
+         */
+        function displayFinalScore(totalScore, totalMaxMarks, percentage, finalGrade, overallSummaryFeedback) {
+            // Create detailed feedback section
+            const detailHtml = Object.keys(allFeedback).map(key => {
+                const data = allFeedback[key];
+                const qNum = key.slice(1);
+                // Extract first sentence of the prompt for context
+                const topicContext = data.prompt.split('\n')[0].substring(0, 100).trim() + '...'; 
+
+                return `
+                    <div class="p-4 border-l-4 border-gray-400 bg-gray-50 mb-4 rounded-lg">
+                        <p class="font-bold text-lg mb-1 text-gray-800">Question ${qNum} Score: <span class="text-xl">${data.mark} / ${totalMaxMarks/4}</span></p>
+                        <p class="font-semibold text-gray-700 italic">Topic: ${topicContext}</p>
+                        <p class="font-bold text-gray-800 mt-2 mb-1">Examiner Feedback:</p>
+                        <p class="text-gray-700 whitespace-pre-wrap">${data.feedback}</p>
+                    </div>
+                `;
+            }).join('');
+
+            const finalSummaryElement = document.getElementById('final-summary');
+            finalSummaryElement.innerHTML = `
+                <h2 class="text-2xl font-bold text-gray-800 mb-4">Assessment Summary</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-center mb-6">
+                    <div class="p-4 bg-white rounded-lg shadow">
+                        <p class="text-sm text-gray-500">Total Score (Out of 24)</p>
+                        <p id="total-score" class="text-3xl font-extrabold text-indigo-600 mt-1">${totalScore} / ${totalMaxMarks}</p>
+                    </div>
+                    <div class="p-4 bg-white rounded-lg shadow">
+                        <p class="text-sm text-gray-500">Percentage</p>
+                        <p id="total-percentage" class="text-3xl font-extrabold text-indigo-600 mt-1">${percentage}%</p>
+                    </div>
+                    <div class="p-4 bg-white rounded-lg shadow">
+                        <p class="text-sm text-gray-500">Final Grade</p>
+                        <p id="final-grade" class="text-3xl font-extrabold text-indigo-600 mt-1">${finalGrade}</p>
+                    </div>
+                </div>
+
+                <h3 class="text-xl font-bold text-gray-800 mb-3 border-b pb-2">Overall Tutor Feedback</h3>
+                <p class="text-gray-700 whitespace-pre-wrap mb-6">${overallSummaryFeedback}</p>
+
+                <h3 class="text-xl font-bold text-gray-800 mb-3 border-b pb-2">Detailed Question Breakdown</h3>
+                ${detailHtml}
+            `;
+
+            finalSummaryElement.classList.remove('hidden');
+            finalSummaryElement.scrollIntoView({ behavior: 'smooth' });
+        }
+
+
+        /**
+         * Orchestrates the grading process for the entire assessment.
+         */
+        async function submitAssessment() {
+            const finalScoreBtn = document.getElementById('final-score-btn');
+            finalScoreBtn.disabled = true;
+            
+            // Reset state
+            scores = { q1: null, q2: null, q3: null, q4: null };
+            allFeedback = {};
+            document.getElementById('final-summary').classList.add('hidden');
+
+            const questions = [1, 2, 3, 4];
+            const totalMaxMarks = 24;
+            const originalBtnText = finalScoreBtn.innerHTML;
+
+            let totalScore = 0;
+            let successfulGrades = 0;
+
+            try {
+                for (const qNum of questions) {
+                    const answerElement = document.getElementById(`q${qNum}-answer`);
+                    const userResponse = answerElement.value.trim();
+                    // Query selector is slightly modified to handle the removal of grade buttons
+                    const questionPromptElement = document.querySelector(`.question-card:nth-child(${qNum}) p:not(.list-inside)`);
+                    const questionPrompt = questionPromptElement ? questionPromptElement.textContent.trim() : `Question ${qNum} Prompt`;
+
+
+                    if (userResponse.length < 20) {
+                        alertMessage("Incomplete Answer", `Please provide a substantial answer (at least 20 characters) for Question ${qNum}.`, 'orange');
+                        return; // Stop the whole process
+                    }
+
+                    // Update loading text
+                    finalScoreBtn.innerHTML = `<div class="loading-spinner mr-2"></div> Grading Question ${qNum} of 4...`;
+
+                    // Call the core AI grading function
+                    const result = await getGradeFromAI(qNum, userResponse, questionPrompt);
+                    
+                    if (result && result.mark !== null) {
+                        scores[`q${qNum}`] = result.mark;
+                        allFeedback[`q${qNum}`] = { mark: result.mark, feedback: result.feedback, prompt: questionPrompt };
+                        totalScore += result.mark;
+                        successfulGrades++;
+                    } else {
+                        // If grading fails for a specific question, stop and alert
+                        alertMessage("Grading Failed", `The grading service failed to score Question ${qNum}. Please try again later.`, 'red');
+                        return;
+                    }
+                }
+
+                if (successfulGrades === 4) {
+                    // Final calculation
+                    const percentage = ((totalScore / totalMaxMarks) * 100).toFixed(1);
+                    const finalGrade = getGrade(parseFloat(percentage));
+                    
+                    // Generate and display final feedback
+                    finalScoreBtn.innerHTML = '<div class="loading-spinner mr-2"></div> Generating Summary...';
+                    const overallSummaryFeedback = await getOverallFeedback(totalScore, totalMaxMarks, finalGrade, percentage, allFeedback);
+
+                    displayFinalScore(totalScore, totalMaxMarks, percentage, finalGrade, overallSummaryFeedback);
+                } else {
+                     alertMessage("Error", "Could not grade all questions successfully.", 'red');
+                }
+
+            } catch (error) {
+                console.error("Overall submission failed:", error);
+                alertMessage("Submission Error", "An unexpected error occurred during grading. Please check your console for details.", 'red');
+            } finally {
+                // Restore button state
+                finalScoreBtn.disabled = false;
+                finalScoreBtn.innerHTML = originalBtnText;
+            }
+        }
+
+    </script>
+</body>
+</html>
